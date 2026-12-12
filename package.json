@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-ticker-tape-and-free-fall",
+  "version": "1.0.0",
+  "description": "Ticker tape and free fall in Arabic: the velocity at each dot, the acceleration and whether it is constant, and the time, landing speed and measured g from a height",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["physics", "ticker-tape", "free-fall", "acceleration", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
