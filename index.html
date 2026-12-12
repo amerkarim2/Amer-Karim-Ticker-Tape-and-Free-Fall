@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · شريط المؤقت والسقوط الحر</title>
+<meta name="description" content="تجربة السقوط الحر: السرعة عند كل نقطة على شريط المؤقت، والتسارع، وثبات التسارع، والزمن والسرعة وعجلة الجذب من ارتفاع وزمن مقاس.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#3f4448; --dim:#7f858a; --teal:#2f8f8a; --amber:#a8762f; --line:rgba(160,175,175,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #dcf0ee 0%, rgba(220,240,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #f8efdc 0%, rgba(248,239,220,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #f3f8f8 0%, rgba(243,248,248,0) 65%),
+      linear-gradient(180deg, #fcfefe 0%, #f8faf9 52%, #fdf9f4 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:900px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--teal); }
+  .sub { margin:0 auto; max-width:720px; color:var(--dim); font-size:14.5px; }
+  main { max-width:900px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(130,150,150,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .formula { margin:0 0 4px; color:var(--amber); font-size:15px; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number], input[type=text] {
+    font-family:"Cascadia Mono", Consolas, "Courier New", monospace; font-size:15px; color:var(--ink);
+    background:rgba(255,255,255,.85); border:1px solid var(--line); border-radius:14px;
+    padding:9px 12px; direction:ltr; text-align:left;
+  }
+  input[type=number] { width:110px; }
+  input[type=text] { width:230px; }
+  input:focus { outline:2px solid rgba(47,143,138,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; font-size:14px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:680px) { .out.four { grid-template-columns:repeat(4,1fr); } .out.three { grid-template-columns:repeat(3,1fr); } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:16.5px; color:#4a5555; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--teal); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif; font-size:15.5px; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#5f8f74; }
+  footer { max-width:900px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:92px; } input[type=text] { width:100%; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· شريط المؤقت</span></h1>
+  <p class="sub">تجربة السقوط الحر: المسافات بين نقط شريط المؤقت بتدي السرعة عند كل نقطة والتسارع، والارتفاع والزمن المقاس بيدّوا عجلة الجذب، والصفحة بتحسب الاتنين وتشوف التسارع ثابت ولا لأ.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. من شريط المؤقت</h2>
+    <p class="formula ltr">v = (s₁ + s₂) / 2T ,  a = &Delta;v / T</p>
+    <p class="hint">اكتب المسافات بين النقط المتتالية بالمليمتر مفصولة بفواصل، وتردد المؤقت بالهرتز (٥٠ في المعمل).</p>
+    <div class="row">
+      <span class="field"><label for="tape">المسافات (mm)</label><input type="text" id="tape" value="12, 16, 20, 24"></span>
+      <span class="field"><label for="freq">التردد (Hz)</label><input type="number" id="freq" value="50" step="1" min="0"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الزمن بين نقطتين (s)</div><div class="v" id="tOut">-</div></div>
+      <div class="cell"><div class="k">أول سرعة (m/s)</div><div class="v" id="v1Out">-</div></div>
+      <div class="cell"><div class="k">آخر سرعة (m/s)</div><div class="v" id="vnOut">-</div></div>
+      <div class="cell"><div class="k">التسارع (m/s²)</div><div class="v" id="aOut">-</div></div>
+    </div>
+    <div class="out three" style="margin-top:10px">
+      <div class="cell"><div class="k">فرق المسافات (mm)</div><div class="v" id="stepOut">-</div></div>
+      <div class="cell"><div class="k">المفروض يكون الفرق (mm)</div><div class="v" id="expOut">-</div></div>
+      <div class="cell"><div class="k">التسارع ثابت؟</div><div class="v ar" id="chkOut">-</div></div>
+    </div>
+    <div class="msg" id="msg1"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. السقوط الحر</h2>
+    <p class="formula ltr">h = &frac12; g t&sup2; ,  v = &radic;(2 g h) ,  g = 2h / t&sup2;</p>
+    <p class="hint">الارتفاع بالمتر، وعجلة الجذب اللي بتستخدمها في الحساب، والزمن اللي قسته بالساعة.</p>
+    <div class="row">
+      <span class="field"><label for="h">الارتفاع (m)</label><input type="number" id="h" value="1.25" step="0.05" min="0"></span>
+      <span class="field"><label for="g">g (m/s²)</label><input type="number" id="g" value="10" step="0.1" min="0"></span>
+      <span class="field"><label for="tm">الزمن المقاس (s)</label><input type="number" id="tm" value="0.5" step="0.01" min="0"></span>
+    </div>
+    <div class="out four">
+      <div class="cell"><div class="k">الزمن المحسوب (s)</div><div class="v" id="ftOut">-</div></div>
+      <div class="cell"><div class="k">السرعة عند الأرض (m/s)</div><div class="v" id="fvOut">-</div></div>
+      <div class="cell"><div class="k">g من الزمن المقاس (m/s²)</div><div class="v" id="fgOut">-</div></div>
+      <div class="cell"><div class="k">الفرق عن g (%)</div><div class="v" id="fdOut">-</div></div>
+    </div>
+    <div class="msg" id="msg2"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  function $(id) { return document.getElementById(id); }
+  function iso(t) { return '\u2066' + t + '\u2069'; }
+  function fmt(v) {
+    if (v === null || v === undefined) return '—';
+    if (Object.is(v, -0)) v = 0;
+    if (v === 0) return '0';
+    if (Math.abs(v) >= 1e7 || Math.abs(v) < 1e-4) return v.toExponential(3);
+    return String(Number(v.toPrecision(6)));
+  }
+  function bad(ids, msgId, err) {
+    ids.forEach(function (id) { $(id).textContent = '-'; });
+    var n = $(msgId); n.textContent = err.message; n.className = 'msg bad';
+  }
+  function good(msgId, text) { var n = $(msgId); n.textContent = text; n.className = 'msg good'; }
+
+  function run1() {
+    try {
+      var r = Ticker.fromTape($('tape').value, Number($('freq').value));
+      $('tOut').textContent = fmt(r.interval);
+      $('v1Out').textContent = fmt(r.velocities[0]);
+      $('vnOut').textContent = fmt(r.velocities[r.velocities.length - 1]);
+      $('aOut').innerHTML = '<b>' + fmt(r.acceleration) + '</b>';
+      $('stepOut').textContent = fmt(r.steps[0]);
+      $('expOut').textContent = fmt(r.expectedStep);
+      $('chkOut').textContent = r.constant ? 'ثابت' : 'مش ثابت';
+      good('msg1', 'الزمن بين كل نقطتين ' + iso(fmt(r.interval) + ' s') + '، والسرعة بتزيد من ' + iso(fmt(r.velocities[0]) + ' m/s') + ' لـ ' + iso(fmt(r.velocities[r.velocities.length - 1]) + ' m/s') + '، فالتسارع ' + iso(fmt(r.acceleration) + ' m/s²') + '، وفرق المسافات ' + iso(fmt(r.steps[0]) + ' mm') + ' والمفروض ' + iso(fmt(r.expectedStep) + ' mm') + (r.constant ? ' فالتسارع ثابت.' : ' فالقراءة مش منتظمة والتسارع مش ثابت.'));
+    } catch (e) { bad(['tOut', 'v1Out', 'vnOut', 'aOut', 'stepOut', 'expOut', 'chkOut'], 'msg1', e); }
+  }
+
+  function run2() {
+    try {
+      var r = Ticker.freeFall({ h: Number($('h').value), g: Number($('g').value), t: Number($('tm').value) });
+      $('ftOut').textContent = fmt(r.time);
+      $('fvOut').innerHTML = '<b>' + fmt(r.velocity) + '</b>';
+      $('fgOut').textContent = fmt(r.gFromTime);
+      $('fdOut').textContent = fmt(Math.abs(r.gFromTime - r.g) / r.g * 100);
+      good('msg2', 'من ارتفاع ' + iso(fmt(r.height) + ' m') + ' الزمن ' + iso(fmt(r.time) + ' s') + ' والسرعة عند الأرض ' + iso(fmt(r.velocity) + ' m/s') + '، والزمن اللي قسته بيدي عجلة جذب ' + iso(fmt(r.gFromTime) + ' m/s²') + ' يعني فرق ' + iso(fmt(Math.abs(r.gFromTime - r.g) / r.g * 100) + ' %') + ' عن ' + iso(fmt(r.g)) + '.');
+    } catch (e) { bad(['ftOut', 'fvOut', 'fgOut', 'fdOut'], 'msg2', e); }
+  }
+
+  function all() { run1(); run2(); }
+  ['tape', 'freq', 'h', 'g', 'tm'].forEach(function (id) {
+    $(id).addEventListener('input', all);
+    $(id).addEventListener('change', all);
+  });
+  all();
+})();
+</script>
+</body>
+</html>
